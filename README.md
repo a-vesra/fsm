@@ -68,6 +68,6 @@ vendor/bin/phpunit --configuration phpunit.xml
 - Validates input strictly (0 or 1 only)
 ---
 ### Notes for Reviewer
-- index.php contains a demo for single or multiple binary inputs
-- All invalid inputs (e.g., negative signs, letters, decimals) are tested in tests/ModThreeTest.php
-- The FSM implementation is generic and can be reused for other input alphabets or states
+- `index.php` contains a demo for single or multiple binary inputs and also prints the corresponding decimal values.
+- All invalid inputs (e.g., negative signs, letters, decimals, empty strings) are also tested in `tests/ModThreeTest.php`.
+- The FSM implementation is generic and can be reused for other input alphabets or state machines.

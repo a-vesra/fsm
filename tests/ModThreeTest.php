@@ -58,10 +58,35 @@ class ModThreeTest extends TestCase
 
         foreach ($invalidInputs as $input) {
             try {
-                ModThree::calculate((string)$input);
+                ModThree::calculate($input);
                 $this->fail("Expected InvalidArgumentException for input: " . var_export($input, true));
             } catch (\Exception $e) {
                 $this->assertInstanceOf(InvalidArgumentException::class, $e);
+            }
+        }
+    }
+
+    public function testToDecimal(): void
+    {
+        // Valid conversions
+        $this->assertEquals(0, ModThree::toDecimal("0"));
+        $this->assertEquals(1, ModThree::toDecimal("1"));
+        $this->assertEquals(2, ModThree::toDecimal("10"));
+        $this->assertEquals(5, ModThree::toDecimal("101"));
+        $this->assertEquals(15, ModThree::toDecimal("1111"));
+
+        // Edge case near limit (63 bits)
+        $binary63 = str_repeat("1", 63); // max allowed
+        $this->assertIsInt(ModThree::toDecimal($binary63));
+
+        // Invalid cases
+        $invalidInputs = ["", "2", "abc", "-101", "10.1", str_repeat("1", 64)];
+        foreach ($invalidInputs as $input) {
+            try {
+                ModThree::toDecimal($input);
+                $this->fail("Expected InvalidArgumentException for input: " . var_export($input, true));
+            } catch (\InvalidArgumentException $e) {
+                $this->assertInstanceOf(\InvalidArgumentException::class, $e);
             }
         }
     }

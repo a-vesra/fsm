@@ -57,10 +57,17 @@ class ModThree
      */
     public static function toDecimal(string $binary): int
     {
-        if ($binary === '') return 0;
+        if ($binary === '') {
+            throw new InvalidArgumentException("Binary string cannot be empty");
+        }
         if (!preg_match('/^[01]+$/', $binary)) {
             throw new InvalidArgumentException("Invalid binary string: {$binary}");
         }
+        // For exact integer precision, keep binary strings ≤ 63 bits on 64-bit PHP, otherwise bindec would error
+        if (strlen($binary) > 63) {
+            throw new InvalidArgumentException("Binary string too long for PHP integer conversion");
+        }
+
         return bindec($binary);
     }
 
