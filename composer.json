@@ -1,0 +1,29 @@
+{
+    "name": "ankushvesra/fsm",
+    "description": "Finite State Machine implementation in PHP with Modulo Three example. Calculates the remainder of a binary number divided by 3 using an FSM.",
+    "type": "library",
+    "require-dev": {
+        "phpunit/phpunit": "12.3.*"
+    },
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "FSM\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "FSM\\Tests\\": "tests/"
+        }
+    },
+
+    "authors": [
+        {
+            "name": "Ankush"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "ext-http": "*"
+    }
+}
